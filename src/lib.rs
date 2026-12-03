@@ -1,9 +1,9 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS-app-runtime — Sandboxed application runtime.
 //!
 //! Capability-based permission model, resource limits (CPU, memory, disk),
 //! D-Bus activation descriptors, process lifecycle management, and app manifest
-//! parsing. Inspired by Flatpak/Bubblewrap sandboxing and Omarchy's container
+//! parsing. SigmaOS-native component's container
 //! isolation approach.
 //!
 //! Principles: least privilege, fail-fast, deterministic lifecycle, zero `unsafe`.
