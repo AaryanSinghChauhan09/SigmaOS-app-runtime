@@ -125,7 +125,10 @@ impl ResourceLimits {
             return Err(RuntimeError::InvalidMemoryLimit("must be > 0".into()));
         }
         if self.cpu_percent == 0 || self.cpu_percent > 400 {
-            return Err(RuntimeError::InvalidCpuLimit(format!("{}% not in 1..=400", self.cpu_percent)));
+            return Err(RuntimeError::InvalidCpuLimit(format!(
+                "{}% not in 1..=400",
+                self.cpu_percent
+            )));
         }
         Ok(())
     }
@@ -160,8 +163,12 @@ impl AppManifest {
     ) -> Result<Self, RuntimeError> {
         let id = id.into();
         let exec = exec.into();
-        if id.trim().is_empty() { return Err(RuntimeError::EmptyAppId); }
-        if exec.trim().is_empty() { return Err(RuntimeError::EmptyExec); }
+        if id.trim().is_empty() {
+            return Err(RuntimeError::EmptyAppId);
+        }
+        if exec.trim().is_empty() {
+            return Err(RuntimeError::EmptyExec);
+        }
         Ok(Self {
             id,
             name: name.into(),
@@ -216,14 +223,18 @@ impl RuntimeManager {
     /// Register an app manifest.
     pub fn register(&mut self, manifest: AppManifest) -> Result<(), RuntimeError> {
         manifest.limits.validate()?;
-        self.states.insert(manifest.id.clone(), ProcessState::Stopped);
+        self.states
+            .insert(manifest.id.clone(), ProcessState::Stopped);
         self.manifests.insert(manifest.id.clone(), manifest);
         Ok(())
     }
 
     /// Start an app by id.
     pub fn start(&mut self, id: &str) -> Result<(), RuntimeError> {
-        let state = self.states.get(id).ok_or_else(|| RuntimeError::AppNotFound(id.into()))?;
+        let state = self
+            .states
+            .get(id)
+            .ok_or_else(|| RuntimeError::AppNotFound(id.into()))?;
         if *state == ProcessState::Running || *state == ProcessState::Starting {
             return Err(RuntimeError::AppAlreadyRunning(id.into()));
         }
@@ -233,7 +244,10 @@ impl RuntimeManager {
 
     /// Stop an app by id.
     pub fn stop(&mut self, id: &str) -> Result<(), RuntimeError> {
-        let state = self.states.get(id).ok_or_else(|| RuntimeError::AppNotFound(id.into()))?;
+        let state = self
+            .states
+            .get(id)
+            .ok_or_else(|| RuntimeError::AppNotFound(id.into()))?;
         if *state == ProcessState::Stopped {
             return Err(RuntimeError::AppNotRunning(id.into()));
         }
@@ -248,10 +262,15 @@ impl RuntimeManager {
 
     /// Check if an app has permission for an action.
     pub fn check_permission(&self, id: &str, cap: &Capability) -> Result<(), RuntimeError> {
-        let manifest = self.manifests.get(id)
+        let manifest = self
+            .manifests
+            .get(id)
             .ok_or_else(|| RuntimeError::AppNotFound(id.into()))?;
         if !manifest.has_capability(cap) {
-            return Err(RuntimeError::PermissionDenied { app: id.into(), cap: cap.to_string() });
+            return Err(RuntimeError::PermissionDenied {
+                app: id.into(),
+                cap: cap.to_string(),
+            });
         }
         Ok(())
     }
@@ -263,7 +282,10 @@ impl RuntimeManager {
 
     /// Count of running apps.
     pub fn running_count(&self) -> usize {
-        self.states.values().filter(|s| **s == ProcessState::Running).count()
+        self.states
+            .values()
+            .filter(|s| **s == ProcessState::Running)
+            .count()
     }
 }
 
@@ -282,12 +304,18 @@ mod tests {
 
     #[test]
     fn test_empty_id_rejected() {
-        assert_eq!(AppManifest::new("", "X", "cmd").unwrap_err(), RuntimeError::EmptyAppId);
+        assert_eq!(
+            AppManifest::new("", "X", "cmd").unwrap_err(),
+            RuntimeError::EmptyAppId
+        );
     }
 
     #[test]
     fn test_empty_exec_rejected() {
-        assert_eq!(AppManifest::new("x", "X", "").unwrap_err(), RuntimeError::EmptyExec);
+        assert_eq!(
+            AppManifest::new("x", "X", "").unwrap_err(),
+            RuntimeError::EmptyExec
+        );
     }
 
     #[test]
@@ -331,7 +359,8 @@ mod tests {
     #[test]
     fn test_double_start_rejected() {
         let mut mgr = RuntimeManager::new();
-        mgr.register(AppManifest::new("app1", "A", "a").unwrap()).unwrap();
+        mgr.register(AppManifest::new("app1", "A", "a").unwrap())
+            .unwrap();
         mgr.start("app1").unwrap();
         assert!(mgr.start("app1").is_err());
     }
@@ -339,7 +368,8 @@ mod tests {
     #[test]
     fn test_stop_already_stopped() {
         let mut mgr = RuntimeManager::new();
-        mgr.register(AppManifest::new("app1", "A", "a").unwrap()).unwrap();
+        mgr.register(AppManifest::new("app1", "A", "a").unwrap())
+            .unwrap();
         assert!(mgr.stop("app1").is_err());
     }
 
@@ -364,8 +394,10 @@ mod tests {
     #[test]
     fn test_list_apps() {
         let mut mgr = RuntimeManager::new();
-        mgr.register(AppManifest::new("b", "B", "b").unwrap()).unwrap();
-        mgr.register(AppManifest::new("a", "A", "a").unwrap()).unwrap();
+        mgr.register(AppManifest::new("b", "B", "b").unwrap())
+            .unwrap();
+        mgr.register(AppManifest::new("a", "A", "a").unwrap())
+            .unwrap();
         let apps = mgr.list_apps();
         assert_eq!(apps, vec!["a", "b"]); // BTreeMap = sorted
     }
