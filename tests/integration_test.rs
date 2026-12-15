@@ -55,7 +55,10 @@ fn custom_capability_roundtrip_and_display() {
     // Assert
     assert!(m.has_capability(&Capability::Custom("telemetry".into())));
     assert!(!m.has_capability(&Capability::Custom("other".into())));
-    assert_eq!(Capability::Custom("telemetry".into()).to_string(), "custom:telemetry");
+    assert_eq!(
+        Capability::Custom("telemetry".into()).to_string(),
+        "custom:telemetry"
+    );
 }
 
 #[test]
@@ -67,7 +70,10 @@ fn environment_variables_are_stored_on_manifest() {
     m.env.insert("SIGMAOS_THEME".into(), "mocha".into());
 
     // Assert
-    assert_eq!(m.env.get("SIGMAOS_THEME").map(String::as_str), Some("mocha"));
+    assert_eq!(
+        m.env.get("SIGMAOS_THEME").map(String::as_str),
+        Some("mocha")
+    );
 }
 
 #[test]
