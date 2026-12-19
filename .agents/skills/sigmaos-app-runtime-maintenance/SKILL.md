@@ -1,6 +1,6 @@
 ---
 name: sigmaos-app-runtime-maintenance
-description: Maintain SigmaOS-app-runtime (system): App runtime model: sandboxed execution, resource limits, D-Bus activation
+description: "Maintain SigmaOS-app-runtime (system): App runtime model: sandboxed execution, resource limits, D-Bus activation"
 ---
 
 # SigmaOS-app-runtime Maintenance & Parity Skill
