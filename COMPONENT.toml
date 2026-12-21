@@ -7,7 +7,7 @@ description = "App runtime model: sandboxed execution, resource limits, D-Bus ac
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-app-runtime"]
 depends_on = []
 
 [maturity]
