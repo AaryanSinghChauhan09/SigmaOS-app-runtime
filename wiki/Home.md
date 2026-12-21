@@ -4,7 +4,7 @@ App runtime model: sandboxed execution, resource limits, D-Bus activation
 
 ## Overview
 
-`SigmaOS-app-runtime` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-app-runtime` — App runtime model: sandboxed execution, resource limits, D-Bus activation. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
