@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 authors = ["SigmaOS Team"]
 license = "GPL-3.0-or-later"
-description = "Sandboxed application runtime with capability-based permissions and resource limits"
+description = "App runtime model: sandboxed execution, resource limits, D-Bus activation"
 
 [dependencies]
 
