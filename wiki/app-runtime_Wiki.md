@@ -4,7 +4,7 @@ App runtime model: sandboxed execution, resource limits, D-Bus activation
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-app-runtime`
 - **Maturity:** Implemented
 - **Language:** rust
 
