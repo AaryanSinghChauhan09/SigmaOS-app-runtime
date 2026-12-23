@@ -4,6 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "App runtime model: sandboxed execution, resource limits, D-Bus activation"
+license = "GPL-3.0-or-later"
 upstream = []
 
 [contract]
